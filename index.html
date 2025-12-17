@@ -1,147 +1,240 @@
-import { useState } from "react";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { motion } from "framer-motion";
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Volunteer Match | SRI KRISHNA ARTS AND SCIENCE COLLEGE</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    body { background: #f4f6f9; color: #333; }
+    header {
+      background: linear-gradient(135deg, #0a3d62, #1e90ff);
+      color: white;
+      padding: 25px;
+      text-align: center;
+    }
+    header h1 { font-size: 32px; }
+    header p { font-size: 16px; margin-top: 5px; }
 
-export default function VolunteerPlatform() {
-  const [form, setForm] = useState({
-    name: "",
-    department: "",
-    year: "",
-    email: "",
-    phone: "",
-    interests: "",
-  });
+    nav {
+      background: #ffffff;
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      padding: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav a {
+      text-decoration: none;
+      color: #0a3d62;
+      font-weight: bold;
+    }
+    nav a:hover { color: #1e90ff; }
 
-  return (
-    <div className="min-h-screen bg-gray-50 text-gray-800">
-      {/* Header */}
-      <header className="bg-gradient-to-r from-indigo-700 to-purple-700 text-white">
-        <div className="max-w-7xl mx-auto px-6 py-6 flex items-center justify-between">
-          <h1 className="text-2xl font-bold tracking-wide">
-            SRI KRISHNA ARTS AND SCIENCE COLLEGE
-          </h1>
-          <nav className="space-x-6 text-sm font-medium">
-            <a href="#home" className="hover:underline">Home</a>
-            <a href="#events" className="hover:underline">Events</a>
-            <a href="#register" className="hover:underline">Register</a>
-          </nav>
-        </div>
-      </header>
+    /* Slider */
+    .slider {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      overflow: hidden;
+    }
+    .slides {
+      display: flex;
+      width: 300%;
+      animation: slide 15s infinite;
+    }
+    .slide {
+      width: 100%;
+      flex-shrink: 0;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 36px;
+      font-weight: bold;
+      text-shadow: 2px 2px 8px #000;
+    }
+    .slide1 { background-image: url('https://images.unsplash.com/photo-1523580846011-d3a5bc25702b'); }
+    .slide2 { background-image: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b'); }
+    .slide3 { background-image: url('https://images.unsplash.com/photo-1515165562835-c4cbb1a3c8c8'); }
 
-      {/* Hero Section */}
-      <section id="home" className="relative overflow-hidden">
-        <div className="grid grid-cols-1 md:grid-cols-2 items-center max-w-7xl mx-auto px-6 py-16 gap-10">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2 className="text-4xl font-extrabold mb-4">
-              Volunteer Matching Platform
-            </h2>
-            <p className="text-lg mb-6 leading-relaxed">
-              A smart platform for SRI KRISHNA ARTS AND SCIENCE COLLEGE students to
-              register, explore, and participate in volunteering opportunities
-              for college and community events.
-            </p>
-            <Button size="lg">Get Started</Button>
-          </motion.div>
-          <motion.img
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6 }}
-            src="https://images.unsplash.com/photo-1520975916090-3105956dac38"
-            alt="Volunteering"
-            className="rounded-2xl shadow-xl w-full h-[350px] object-cover"
-          />
-        </div>
-      </section>
+    @keyframes slide {
+      0% { transform: translateX(0); }
+      33% { transform: translateX(0); }
+      38% { transform: translateX(-100%); }
+      66% { transform: translateX(-100%); }
+      71% { transform: translateX(-200%); }
+      100% { transform: translateX(-200%); }
+    }
 
-      {/* Slider Section */}
-      <section className="bg-white py-16">
-        <div className="max-w-7xl mx-auto px-6">
-          <h3 className="text-3xl font-bold text-center mb-10">
-            Volunteering Opportunities
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {["Campus Events", "Social Service", "Technical Support"].map(
-              (title, i) => (
-                <motion.div
-                  key={i}
-                  whileHover={{ scale: 1.03 }}
-                  className="rounded-2xl overflow-hidden shadow-lg bg-gray-50"
-                >
-                  <img
-                    src={`https://source.unsplash.com/600x400/?volunteer,${i}`}
-                    alt={title}
-                    className="w-full h-48 object-cover"
-                  />
-                  <div className="p-6 text-center">
-                    <h4 className="font-semibold text-xl mb-2">{title}</h4>
-                    <p className="text-sm text-gray-600">
-                      Students can contribute their skills and time to make each
-                      event successful.
-                    </p>
-                  </div>
-                </motion.div>
-              )
-            )}
-          </div>
-        </div>
-      </section>
+    section { padding: 50px 10%; }
+    h2 { text-align: center; margin-bottom: 25px; color: #0a3d62; }
 
-      {/* Registration Form */}
-      <section id="register" className="bg-gray-100 py-16">
-        <div className="max-w-3xl mx-auto px-6">
-          <Card className="rounded-2xl shadow-xl">
-            <CardContent className="p-8">
-              <h3 className="text-2xl font-bold text-center mb-6">
-                Volunteer Registration Form
-              </h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                  <Label>Name</Label>
-                  <Input placeholder="Student Name" />
-                </div>
-                <div>
-                  <Label>Department</Label>
-                  <Input placeholder="Department" />
-                </div>
-                <div>
-                  <Label>Year</Label>
-                  <Input placeholder="Year of Study" />
-                </div>
-                <div>
-                  <Label>Email</Label>
-                  <Input placeholder="Email Address" />
-                </div>
-                <div>
-                  <Label>Phone</Label>
-                  <Input placeholder="Phone Number" />
-                </div>
-                <div className="md:col-span-2">
-                  <Label>Areas of Interest</Label>
-                  <Textarea placeholder="Event management, teaching, technical support..." />
-                </div>
-              </div>
-              <div className="text-center mt-8">
-                <Button size="lg">Submit Details</Button>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      </section>
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .card i {
+      font-size: 40px;
+      color: #1e90ff;
+      margin-bottom: 15px;
+    }
 
-      {/* Footer */}
-      <footer className="bg-gray-900 text-gray-300 py-6">
-        <div className="max-w-7xl mx-auto px-6 text-center text-sm">
-          © 2025 SRI KRISHNA ARTS AND SCIENCE COLLEGE | Volunteer Matching Platform
-        </div>
-      </footer>
+    /* Form */
+    form {
+      background: white;
+      max-width: 650px;
+      margin: auto;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    form label { font-weight: bold; display: block; margin-top: 15px; }
+    form input, form select, form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    form button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      background: #1e90ff;
+      color: white;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    form button:hover { background: #0a3d62; }
+
+    footer {
+      background: #0a3d62;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>SRI KRISHNA ARTS AND SCIENCE COLLEGE</h1>
+  <p>Volunteer Matching Platform</p>
+</header>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#features">Features</a>
+  <a href="#register">Volunteer Registration</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<div class="slider" id="home">
+  <div class="slides">
+    <div class="slide slide1">Serve the Community</div>
+    <div class="slide slide2">Learn Through Volunteering</div>
+    <div class="slide slide3">Build Leadership Skills</div>
+  </div>
+</div>
+
+<section id="about">
+  <h2>About the Platform</h2>
+  <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:30px; align-items:center; max-width:1100px; margin:auto;">
+    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1" alt="College Volunteers" style="width:100%; border-radius:16px; box-shadow:0 6px 15px rgba(0,0,0,0.15);">
+    <p style="font-size:16px; line-height:1.7;">
+      This Volunteer Matching Platform is designed exclusively for students of
+      <strong>SRI KRISHNA ARTS AND SCIENCE COLLEGE</strong>. Students can register
+      their interests, skills, and availability, and get matched with volunteering
+      opportunities such as college events, social service activities, workshops,
+      and community outreach programs. The platform encourages leadership,
+      teamwork, and social responsibility among students.
+    </p>
+  </div>
+</section>
+
+<section id="features">
+  <h2>Key Features</h2>
+  <div class="features">
+    <div class="card">
+      <i class="fa-solid fa-user-check"></i>
+      <h3>Easy Registration</h3>
+      <p>Students can quickly register with their academic and personal details.</p>
     </div>
-  );
-}
+    <div class="card">
+      <i class="fa-solid fa-calendar-days"></i>
+      <h3>Event Matching</h3>
+      <p>Automatically match volunteers to suitable college and community events.</p>
+    </div>
+    <div class="card">
+      <i class="fa-solid fa-people-group"></i>
+      <h3>Skill-Based Volunteering</h3>
+      <p>Choose events based on skills like teaching, organizing, or technical support.</p>
+    </div>
+  </div>
+</section>
+
+<section id="register">
+  <h2>Volunteer Registration Form</h2>
+  <form>
+    <label>Student Name</label>
+    <input type="text" placeholder="Enter your name" required />
+
+    <label>Register Number</label>
+    <input type="text" placeholder="Enter register number" required />
+
+    <label>Department</label>
+    <input type="text" placeholder="Enter department" />
+
+    <label>Year of Study</label>
+    <select>
+      <option>1st Year</option>
+      <option>2nd Year</option>
+      <option>3rd Year</option>
+    </select>
+
+    <label>Interested Volunteering Area</label>
+    <select>
+      <option>College Events</option>
+      <option>Social Service</option>
+      <option>Technical Support</option>
+      <option>Teaching & Training</option>
+    </select>
+
+    <label>Skills / Experience</label>
+    <textarea rows="4" placeholder="Mention your skills"></textarea>
+
+    <button type="submit">Submit Details</button>
+  </form>
+</section>
+
+<section id="contact">
+  <h2>Contact Us</h2>
+  <p style="text-align:center;">Volunteer Cell – SRI KRISHNA ARTS AND SCIENCE COLLEGE<br>
+  Email: volunteer@skasc.edu.in</p>
+</section>
+
+<footer>
+  <p>&copy; 2025 SRI KRISHNA ARTS AND SCIENCE COLLEGE | Volunteer Matching Platform</p>
+</footer>
+
+</body>
+</html>
